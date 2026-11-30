@@ -43,7 +43,7 @@ test('Verify event is displayed in Admin->Manage Bookings', async ({ page },test
     })
     let firstEventTitle;
     await test.step('Book an event for first displayed event in the page', async () => {
-        firstEventTitle = await page.locator("article[data-testid='event-card'] h3").last().textContent();
+        firstEventTitle = await page.locator("article[data-testid='event-card'] h3").first().textContent();
         await eventsPage.bookNow(firstEventTitle);
         await page.waitForURL('**/events/*');
     })
