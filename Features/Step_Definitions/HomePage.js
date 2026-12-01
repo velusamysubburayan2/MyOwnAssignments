@@ -26,6 +26,11 @@ When('Go to events Page', async function () {
     await this.page.waitForURL('**/events');
 });
 
+When('HomePage-Go to my Bookings',async function () {
+  await this.homePage.gotoBookingsPage();
+  await this.page.waitForURL('**/bookings');
+});
+
 When('Logout the application', async function () {
     await this.homePage.logout();
 });

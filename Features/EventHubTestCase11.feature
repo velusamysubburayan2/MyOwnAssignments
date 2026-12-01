@@ -1,5 +1,6 @@
-Feature: ManageBooings Page Functionality
+Feature: ManageBookings Page Functionality
 
+@SmokeTesting
 Scenario: Book event and verify booking details in myBookings page and manageBookings page
 Given Login into the application with cred 'mvsrayan1@gmail.com' and 'Boopalan@231996'
 
