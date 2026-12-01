@@ -5,11 +5,13 @@ import { HomePage } from "../../PageObjects/HomePage.js";
 import { EventsPage } from '../../PageObjects/EventsPage.js';
 import { EventResourcePage } from '../../PageObjects/EventResourcePage.js';
 import { MyBookingsPage } from '../../PageObjects/MyBookingsPage.js';
+import { ManageBookingsPage } from '../../PageObjects/ManageBookingsPage.js';
 
 Before(async function () {
     //Create New Page
     const browser = await chromium.launch({
-        headless: false
+        headless: false,
+        slowMo:1000
     });
     const context = await browser.newContext();
     this.page=await context.newPage();
@@ -23,4 +25,6 @@ Before(async function () {
     this.eventResourcePage=new EventResourcePage(this.page);
     //MyBookings Page
     this.myBookingsPage=new MyBookingsPage(this.page);
+    //ManageBookings Page
+    this.manageBookingsPage=new ManageBookingsPage(this.page);
 })

@@ -1,8 +1,13 @@
-import { Then } from "@cucumber/cucumber";
-import { expect } from "@playwright/test";
+import { Then,When } from "@cucumber/cucumber";
 
 Then('Select booked event and Verify booking Details', async function () {
-    const manageBookingRefLoc = this.page.getByRole('row').filter({ hasText: this.bookDetails[0] });
-    await expect(manageBookingRefLoc.locator('td:nth-child(4)')).toHaveText(this.bookDetails[1]);
-    await expect(manageBookingRefLoc.locator('td:nth-child(5)')).toHaveText(this.bookDetails[2]);
+   await this.manageBookingsPage.verifyBookingDetail(this.bookDetails)
 })
+
+When('Cancel that event Booking',async function () {
+  await this.manageBookingsPage.cancelBooking(this.bookDetails[0]);
+});
+
+Then('ManageBooking-verify the cancelled booking is not present', async function () {
+  await this.manageBookingsPage.bookingNotPresentValidation(this.bookDetails[0]);
+});

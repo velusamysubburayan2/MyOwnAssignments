@@ -4,7 +4,13 @@ Then('Select booked event and Verify booking Details with captured details in th
 });
 
 When('Go to Admin->Manage Bookings.', async function () {
-  await this.page.getByRole('button', { name: 'Admin', exact: true }).click();
-  await this.page.getByRole('link', { name: 'Manage Bookings' }).click();
-  await this.page.waitForURL('**/admin/bookings');
+  await this.homePage.gotoAdminManageBookings();
+});
+
+Then('Select first Booking event. capture and store BookRef,ticket and price', async function () {
+  this.bookDetails=await this.myBookingsPage.getFirstBookingDetail();
+});
+
+Then('MyBooking-verify the cancelled booking is not present', async function () {
+  await this.myBookingsPage.bookingNotPresentValidation(this.bookDetails[0]);
 });
