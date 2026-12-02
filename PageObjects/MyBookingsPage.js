@@ -25,9 +25,16 @@ export class MyBookingsPage {
         const tickets = await this.bookingCard.first().locator('.gap-y-1 span').nth(1).textContent();
         return [bookRef, price, tickets];
     }
+    async getLastBookingDetail() {
+        const bookRef = await this.bookingCard.last().locator('.booking-ref').textContent();
+        const price = await this.bookingCard.last().locator('.shrink-0 p').first().textContent();
+        const tickets = await this.bookingCard.last().locator('.gap-y-1 span').nth(1).textContent();
+        return [bookRef, price, tickets];
+    }
     async gotoViewDetails(bookingDetails) {
         const locMyBooing = this.bookingCard.filter({ hasText: bookingDetails[0] });
         await locMyBooing.getByRole('button', { name: 'View Details' }).click();
+        await this.page.waitForURL(/\/bookings\/\d+$/);
     }
     async firstBookingVisibility() {
         await expect(this.bookingCard.first()).toBeVisible();
@@ -39,5 +46,8 @@ export class MyBookingsPage {
         await this.page.waitForURL('**/bookings');
         await expect(this.bookingCard.first()).toBeVisible();
         await expect(this.bookingCard.filter({ hasText: bookingRef })).toHaveCount(0);
+    }
+    async verifyPageURL() {
+        await expect(this.page).toHaveURL(/bookings$/);
     }
 }

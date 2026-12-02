@@ -14,6 +14,9 @@ export class HomePage {
     async gotoEventsPage() {
         await this.eventsPage.click();
     }
+    async browserEventsVisibility(){
+        await expect(this.eventsPage).toBeVisible();
+    }
     async gotoBookingsPage() {
         await this.myBookingsLoc.click();
         await this.page.waitForURL('**/bookings');

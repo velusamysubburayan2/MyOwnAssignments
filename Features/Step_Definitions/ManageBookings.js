@@ -1,7 +1,7 @@
 import { Then,When } from "@cucumber/cucumber";
 
 Then('Select booked event and Verify booking Details', async function () {
-   await this.manageBookingsPage.verifyBookingDetail(this.bookDetails)
+   await this.manageBookingsPage.verifyBookingDetail(this.bookDetails);
 })
 
 When('Cancel that event Booking',async function () {
