@@ -25,4 +25,21 @@ export class ManageBookingsPage {
         await this.page.reload();
         await expect(this.page.getByRole('row').filter({ hasText: bookingRef })).toHaveCount(0);
     }
+    async clickView(bookingRef) {
+        const bookingRefView = this.bookingRefLoc.filter({ hasText: bookingRef });
+        await bookingRefView.getByRole('button', { name: 'View' }).click();
+        await expect(this.page.locator('.space-y-3')).toBeVisible();
+    }
+    async verifyViewCustomerDetail(eventCustomerDetail) {
+        const manageBookingCustomerLoc = this.page.locator('.space-y-3 .mt-3').filter({ hasText: 'Customer' });
+
+        const nameLoc = manageBookingCustomerLoc.locator('.gap-4').filter({ hasText: 'Name' });
+        await expect(nameLoc.locator('span').last()).toHaveText(eventCustomerDetail[0]);//name
+
+        const mailLoc = manageBookingCustomerLoc.locator('.gap-4').filter({ hasText: 'Email' });
+        await expect(mailLoc.locator('span').last()).toHaveText(eventCustomerDetail[1]);//mail
+
+        const phoneLoc = manageBookingCustomerLoc.locator('.gap-4').filter({ hasText: 'Phone' });
+        await expect(phoneLoc.locator('span').last()).toHaveText(eventCustomerDetail[2]);//phone
+    }
 }

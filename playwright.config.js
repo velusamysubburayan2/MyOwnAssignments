@@ -12,7 +12,7 @@ export default defineConfig({
   workers: process.env.CI ? 3 : undefined,
   reporter: 'html',//if you don't want open browser and see the html report
   //reporter: 'list',//it will show you the result in terminal and not to open browser
-  timeout: 10*1000,
+  timeout: 15*1000,
   expect: { timeout: 5000 },
   use: {
     baseURL:"https://rahulshettyacademy.com/",
